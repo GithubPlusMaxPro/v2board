@@ -126,8 +126,6 @@ rules:
   - GEOSITE,microsoft,🪟 Microsoft
 
   # Facebook / Meta / Instagram
-  - GEOSITE,facebook,📘 Facebook
-  - GEOSITE,instagram,📘 Facebook
   - GEOSITE,meta,📘 Facebook
 
   # X (Twitter)

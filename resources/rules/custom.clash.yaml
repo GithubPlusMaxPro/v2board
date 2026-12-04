@@ -59,6 +59,7 @@ proxy-groups:
   - { name: "🎵 TikTok", type: select, proxies: ["🚀 $app_name", "♻️ 自动选择", "🔯 故障转移"] }
   - { name: "🎬 流媒体", type: select, proxies: ["🚀 $app_name", "♻️ 自动选择", "🔯 故障转移"] }
   - { name: "💻 GitHub", type: select, proxies: ["🚀 $app_name", "♻️ 自动选择", "DIRECT"] }
+  - { name: "🍎 苹果微软直连", type: select, proxies: ["DIRECT", "🚀 $app_name"] }
   - { name: "🇨🇳 国内直连", type: select, proxies: ["DIRECT", "🚀 $app_name"] }
 
 rules:
@@ -69,11 +70,10 @@ rules:
   - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
   - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
 
-  # 苹果/谷歌/微软国内服务直连
-  - GEOSITE,apple-cn,🇨🇳 国内直连
-  - GEOSITE,apple@cn,🇨🇳 国内直连
-  - GEOSITE,google-cn,🇨🇳 国内直连
-  - GEOSITE,microsoft@cn,🇨🇳 国内直连
+  # 苹果/微软国内服务直连
+  - GEOSITE,apple-cn,🍎 苹果微软直连
+  - GEOSITE,apple@cn,🍎 苹果微软直连
+  - GEOSITE,microsoft@cn,🍎 苹果微软直连
 
   # 屏蔽 QUIC (UDP 443)
   - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
@@ -87,6 +87,7 @@ rules:
 
   # Google
   - GEOSITE,google,🔍 Google
+  - GEOSITE,google-cn,🔍 Google
 
   # Telegram
   - GEOSITE,telegram,✈️ Telegram
